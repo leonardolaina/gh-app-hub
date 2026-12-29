@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>ip-radar · GitHub App Hub</title>
+<meta name="description" content="ip-radar: One verdict per IP, in plain words — evidence, confidence, geo &amp; ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/steponeerror/ip-radar/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ip-radar · GitHub App Hub">
+<meta property="og:description" content="ip-radar: One verdict per IP, in plain words — evidence, confidence, geo &amp; ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/steponeerror/ip-radar/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/60814302?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ip-radar · GitHub App Hub">
+<meta name="twitter:description" content="ip-radar: One verdict per IP, in plain words — evidence, confidence, geo &amp; ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/60814302?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ip-radar","operatingSystem":"Web","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/steponeerror/ip-radar/","description":"ip-radar: One verdict per IP, in plain words — evidence, confidence, geo & ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-hosted.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v2.1.0","image":"https://avatars.githubusercontent.com/u/60814302?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/60814302?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>ip-radar</h1>
+          <div class="muted">steponeerror · steponeerror/ip-radar</div>
+          <div class="detail-badges"><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v2.1.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="steponeerror/ip-radar" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://ipradar.huxiao0207.dpdns.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/steponeerror/ip-radar" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 51</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 4</b><span>forks</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
+      <div class="metric"><b>—</b><span>licença</span></div>
+      <div class="metric"><b>28/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v2.1.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/steponeerror/ip-radar/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar ip-radar como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://ipradar.huxiao0207.dpdns.org" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir ip-radar no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de ip-radar aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar ip-radar no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search ip-radar) ou clonar via PowerShell/Git: git clone https://github.com/steponeerror/ip-radar.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/steponeerror/ip-radar.git (Python)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search ip-radar) ou rode via Terminal: git clone https://github.com/steponeerror/ip-radar.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v2.1.0</span><span class="muted">Publicado em 12/12/2026</span></div><a class="btn tiny" href="https://github.com/steponeerror/ip-radar/releases/tag/v2.1.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v2.1.0 — 查询对象扩展到域名、URL 和文件哈希</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">**v2.1.0 — 查询对象扩展到域名、URL 和文件哈希**
+
+这一版的主要变化:除了 IP,现在还能查域名、URL 和文件哈希,并能顺着「所属主域名」「恶意软件家族」反查相关的查询对象。给域名解析打地基的解析线也合并进来了,但**默认不启用,部署后不会发出任何 DNS 查询**。完整条目见 [CHANGELOG 的 v2.1.0 节](https://github.com/steponeerror/ip-radar/blob/master/doc/CHANGELOG.md#v210--2026-12-12)。
+
+### 查询对象:域名、URL、文件哈希(新)
+- 批量查询和单查接口都认这三种查询对象;每个查询对象出自己的证据、判定和 STIX 导出。
+- 结果表按内容分三个视图:IP、域名 · URL、文件哈希,各有自己的颜色和列(主机、路径、查询串、算法)。
+- 详情面板多了「关联对象」一段和来源署名;查文件哈希不再出 0–100 的分数,改出三种结论之一。
+
+### 关系与反查(新)
+- 两个反查端点:按主域名列出同域的查询对象(`GET /api/lookup/by-domain?q=`),按家族名列出被检举过的查询对象(`GET /api/lookup/by-family?name=`)。匿名访客每页 50 条、单独一个每分钟 6 次的限流桶;带密钥每页 200 条。
+- 统一关系端点 `GET /api/lookup/related?q=`:一个查询对象的全部关系一次拿到。
+- 详情面板里家族名可以点、可以按主域名看同域的其他查询对象;主机直接写成 IP 的 URL 也进了反查索引。
+
+### 新源
+- `ransomware_live`:勒索团伙归属(哈希、IP、域名、URL → 团伙),带密钥,免费申请。
+- `threatbook_aiagent`:微步在线两份智能体主机情报。
+- `netapi`:NetAPI 蜜罐攻击者;`netapi_domains`:NetAPI 被攻陷域名清单,第一个只带域名行、没有 IP 行的源。
+- 带密钥的源现在 8 个,公开源 77 个。
+
+### 解析线(合并,默认不启用)
+- 仓库里带了自带的递归解析器镜像(`docker/unbound/`),解析记录按天存盘,解析器状态进 `/api/db-status`。
+- 配了 `IP_RADAR_RESOLVER` 才会启用:每天一轮解析,查过的域名在详情面板「解析记录」一段能看到记录;源任务排队时给解析轮和运营轮让路。
+- **不配就什么都不发生**:这一版部署后不会发出任何 DNS 查询。要不要在演示站启用另行决定。
+
+### 运营与评估
+- 评估工具的重合探针和证据读数记分卡认域名、URL、文件哈希了。
+- 源管理页显示每个带键源的证据索引三类条数和状态;带键源多了两条接入守卫;只带查询对象、没有 IP 行的源走通了上线验收。
+
+### 稳定性修复
+- 页面某一块显示出错不再让整页空白(加了三层错误兜底)。
+- echelon 下载中途取消不再被算成部分失败;两处偶红的测试修稳;文件哈希留档的存储层按终审清账;定时直跑的发现轮能拿到新的搜索链配置。
+
+### 文档与 CI
+- 公开文档(手册双语、更新日志、词表等)收进 `doc/` 目录;CI 按改动路径分流,只改前端时不跑后端任务。
+
+### 升级说明
+- 可从 2.0.0 直接升级:`git pull &amp;&amp; docker compose up -d --build`,数据卷原地保留。
+- 部署后,老的带键源要等各自下一次例行刷新(多数 12 小时内)才有反查索引;想马上看,在管理后台对这些源点一次「重建」。
+- 想用 `ransomware_live`,在服务器的 `.env.local` 里配 `RANSOMWARE_LIVE_API_KEY`。
+
+---
+
+**v2.1.0 — Query keys grow to domains, URLs and file hashes**
+
+The headline change: besides IPs, IP Radar now looks up domains, URLs and file hashes, and can reverse-search related query keys by registrable domain and by malware family. The resolver groundwork is merged too, but **off by default — this release sends no DNS queries after deployment**. Full list in the [CHANGELOG v2.1.0 section](https://github.com/steponeerror/ip-radar/blob/master/doc/CHANGELOG.md#v210--2026-12-12).
+
+### Query keys: domains, URLs, file hashes (new)
+- Batch and single lookup both accept the three new key types; each key gets its own evidence, verdict and STIX export.
+- The result table splits into three views — IP, domains · URLs, file hashes — each with its own colour and columns (host, path, query string, algorithm).
+- The details panel gains a &quot;related objects&quot; section and source credits; file hashes are no longer scored 0–100 and get one of three conclusions instead.
+
+### Relations and reverse lookup (new)
+- Two reverse-lookup endpoints: keys under a registrable domain (`GET /api/lookup/by-domain?q=`) and keys carrying a family name (`GET /api/lookup/by-family?name=`). Anonymous: 50 per page and a separate 6-per-minute bucket; with an API key: 200 per page.
+- Unified relations endpoint `GET /api/lookup/related?q=`: all relations of one key in one call.
+- In the details panel, family names are clickable and a registrable domain lists its sibling keys; URLs whose host is a literal IP are in the reverse index too.
+
+### New sources
+- `ransomware_live`: ransomware-group attribution (hash, IP, domain, URL → group); needs a free API key.
+- `threatbook_aiagent`: ThreatBook's two AI-agent host feeds.
+- `netapi`: NetAPI honeypot attackers; `netapi_domains`: NetAPI compromised-domain list — the first source with domain rows only and no IP rows.
+- 8 keyed sources and 77 public sources in total.
+
+### Resolver line (merged, off by default)
+- The repo ships a bundled recursive resolver image (`docker/unbound/`); resolution records are stored per day and the resolver state appears in `/api/db-status`.
+- Enabled only when `IP_RADAR_RESOLVER` is set: one resolve round per day, resolved names show up under &quot;resolution records&quot; in the details panel, and queued source tasks yield the serial lane to resolve and ops rounds.
+- **Unset, nothing happens**:</div></div>
+    <div id="release-assets" class="release-assets" hidden></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">One verdict per IP, in plain words — evidence, confidence, geo &amp; ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-hosted.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=blocklist">#blocklist</a><a class="tag" href="../../../index.html?q=cybersecurity">#cybersecurity</a><a class="tag" href="../../../index.html?q=fastapi">#fastapi</a><a class="tag" href="../../../index.html?q=geoip">#geoip</a><a class="tag" href="../../../index.html?q=ip-lookup">#ip-lookup</a><a class="tag" href="../../../index.html?q=lmdb">#lmdb</a><a class="tag" href="../../../index.html?q=osint">#osint</a><a class="tag" href="../../../index.html?q=react">#react</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=threat-intelligence">#threat-intelligence</a><a class="tag" href="../../../index.html?q=tor">#tor</a><a class="tag" href="../../../index.html?q=vpn-detection">#vpn-detection</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">1 leitura · 51 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    <p class='muted chart-note'>Gráfico em construção — cada novo ciclo de coleta adiciona uma leitura e amplia a linha do tempo.</p>
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="steponeerror/ip-radar" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://ipradar.huxiao0207.dpdns.org" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "steponeerror/ip-radar", "name": "ip-radar", "owner": "steponeerror", "description": "One verdict per IP, in plain words — evidence, confidence, geo & ASN fused from 97 public intel sources. 88/97 need no API key. One command, fully self-hosted.", "html_url": "https://github.com/steponeerror/ip-radar", "homepage": "https://ipradar.huxiao0207.dpdns.org", "stars": 51, "forks": 4, "language": "Python", "topics": ["blocklist", "cybersecurity", "fastapi", "geoip", "ip-lookup", "lmdb", "osint", "react", "self-hosted", "threat-intelligence", "tor", "vpn-detection"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/60814302?v=4", "source": "auto", "first_seen": "2026-12-28T22:27:36Z", "last_synced": "2026-12-28T22:27:36Z", "last_pushed": "2026-12-28T22:27:23Z", "created_at": "2026-06-11T13:26:14Z", "updated_at": "2026-12-28T06:29:31Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-29T14:32:03Z", "release_tag": "v2.1.0", "release_name": "v2.1.0 — 查询对象扩展到域名、URL 和文件哈希", "release_body": "**v2.1.0 — 查询对象扩展到域名、URL 和文件哈希**\n\n这一版的主要变化:除了 IP,现在还能查域名、URL 和文件哈希,并能顺着「所属主域名」「恶意软件家族」反查相关的查询对象。给域名解析打地基的解析线也合并进来了,但**默认不启用,部署后不会发出任何 DNS 查询**。完整条目见 [CHANGELOG 的 v2.1.0 节](https://github.com/steponeerror/ip-radar/blob/master/doc/CHANGELOG.md#v210--2026-12-12)。\n\n### 查询对象:域名、URL、文件哈希(新)\n- 批量查询和单查接口都认这三种查询对象;每个查询对象出自己的证据、判定和 STIX 导出。\n- 结果表按内容分三个视图:IP、域名 · URL、文件哈希,各有自己的颜色和列(主机、路径、查询串、算法)。\n- 详情面板多了「关联对象」一段和来源署名;查文件哈希不再出 0–100 的分数,改出三种结论之一。\n\n### 关系与反查(新)\n- 两个反查端点:按主域名列出同域的查询对象(`GET /api/lookup/by-domain?q=`),按家族名列出被检举过的查询对象(`GET /api/lookup/by-family?name=`)。匿名访客每页 50 条、单独一个每分钟 6 次的限流桶;带密钥每页 200 条。\n- 统一关系端点 `GET /api/lookup/related?q=`:一个查询对象的全部关系一次拿到。\n- 详情面板里家族名可以点、可以按主域名看同域的其他查询对象;主机直接写成 IP 的 URL 也进了反查索引。\n\n### 新源\n- `ransomware_live`:勒索团伙归属(哈希、IP、域名、URL → 团伙),带密钥,免费申请。\n- `threatbook_aiagent`:微步在线两份智能体主机情报。\n- `netapi`:NetAPI 蜜罐攻击者;`netapi_domains`:NetAPI 被攻陷域名清单,第一个只带域名行、没有 IP 行的源。\n- 带密钥的源现在 8 个,公开源 77 个。\n\n### 解析线(合并,默认不启用)\n- 仓库里带了自带的递归解析器镜像(`docker/unbound/`),解析记录按天存盘,解析器状态进 `/api/db-status`。\n- 配了 `IP_RADAR_RESOLVER` 才会启用:每天一轮解析,查过的域名在详情面板「解析记录」一段能看到记录;源任务排队时给解析轮和运营轮让路。\n- **不配就什么都不发生**:这一版部署后不会发出任何 DNS 查询。要不要在演示站启用另行决定。\n\n### 运营与评估\n- 评估工具的重合探针和证据读数记分卡认域名、URL、文件哈希了。\n- 源管理页显示每个带键源的证据索引三类条数和状态;带键源多了两条接入守卫;只带查询对象、没有 IP 行的源走通了上线验收。\n\n### 稳定性修复\n- 页面某一块显示出错不再让整页空白(加了三层错误兜底)。\n- echelon 下载中途取消不再被算成部分失败;两处偶红的测试修稳;文件哈希留档的存储层按终审清账;定时直跑的发现轮能拿到新的搜索链配置。\n\n### 文档与 CI\n- 公开文档(手册双语、更新日志、词表等)收进 `doc/` 目录;CI 按改动路径分流,只改前端时不跑后端任务。\n\n### 升级说明\n- 可从 2.0.0 直接升级:`git pull && docker compose up -d --build`,数据卷原地保留。\n- 部署后,老的带键源要等各自下一次例行刷新(多数 12 小时内)才有反查索引;想马上看,在管理后台对这些源点一次「重建」。\n- 想用 `ransomware_live`,在服务器的 `.env.local` 里配 `RANSOMWARE_LIVE_API_KEY`。\n\n---\n\n**v2.1.0 — Query keys grow to domains, URLs and file hashes**\n\nThe headline change: besides IPs, IP Radar now looks up domains, URLs and file hashes, and can reverse-search related query keys by registrable domain and by malware family. The resolver groundwork is merged too, but **off by default — this release sends no DNS queries after deployment**. Full list in the [CHANGELOG v2.1.0 section](https://github.com/steponeerror/ip-radar/blob/master/doc/CHANGELOG.md#v210--2026-12-12).\n\n### Query keys: domains, URLs, file hashes (new)\n- Batch and single lookup both accept the three new key types; each key gets its own evidence, verdict and STIX export.\n- The result table splits into three views — IP, domains · URLs, file hashes — each with its own colour and columns (host, path, query string, algorithm).\n- The details panel gains a \"related objects\" section and source credits; file hashes are no longer scored 0–100 and get one of three conclusions instead.\n\n### Relations and reverse lookup (new)\n- Two reverse-lookup endpoints: keys under a registrable domain (`GET /api/lookup/by-domain?q=`) and keys carrying a family name (`GET /api/lookup/by-family?name=`). Anonymous: 50 per page and a separate 6-per-minute bucket; with an API key: 200 per page.\n- Unified relations endpoint `GET /api/lookup/related?q=`: all relations of one key in one call.\n- In the details panel, family names are clickable and a registrable domain lists its sibling keys; URLs whose host is a literal IP are in the reverse index too.\n\n### New sources\n- `ransomware_live`: ransomware-group attribution (hash, IP, domain, URL → group); needs a free API key.\n- `threatbook_aiagent`: ThreatBook's two AI-agent host feeds.\n- `netapi`: NetAPI honeypot attackers; `netapi_domains`: NetAPI compromised-domain list — the first source with domain rows only and no IP rows.\n- 8 keyed sources and 77 public sources in total.\n\n### Resolver line (merged, off by default)\n- The repo ships a bundled recursive resolver image (`docker/unbound/`); resolution records are stored per day and the resolver state appears in `/api/db-status`.\n- Enabled only when `IP_RADAR_RESOLVER` is set: one resolve round per day, resolved names show up under \"resolution records\" in the details panel, and queued source tasks yield the serial lane to resolve and ops rounds.\n- **Unset, nothing happens**:", "release_date": "2026-12-12T07:48:35Z", "release_url": "https://github.com/steponeerror/ip-radar/releases/tag/v2.1.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 51, "forks": 4, "issues": 40, "at": "2026-12-28T22:27:26Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn primary tiny" href="https://github.com/sponsors/leonardogomessantoslaina" target="_blank" rel="noopener">💖 GitHub Sponsors ↗</a><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

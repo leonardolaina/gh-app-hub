@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>Soul-of-Waifu · GitHub App Hub</title>
+<meta name="description" content="Soul-of-Waifu: 🌌 Soul of Waifu is a desktop roleplay &amp; AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/jofizcd/Soul-of-Waifu/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Soul-of-Waifu · GitHub App Hub">
+<meta property="og:description" content="Soul-of-Waifu: 🌌 Soul of Waifu is a desktop roleplay &amp; AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/jofizcd/Soul-of-Waifu/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/103282270?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Soul-of-Waifu · GitHub App Hub">
+<meta name="twitter:description" content="Soul-of-Waifu: 🌌 Soul of Waifu is a desktop roleplay &amp; AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/103282270?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Soul-of-Waifu","operatingSystem":"Windows, Linux, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/jofizcd/Soul-of-Waifu/","description":"Soul-of-Waifu: 🌌 Soul of Waifu is a desktop roleplay & AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop RPGs with an AI Game Master, build animated 2.5D/VRM avatars, and bring your c","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v3.0.8","image":"https://avatars.githubusercontent.com/u/103282270?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/103282270?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Soul-of-Waifu</h1>
+          <div class="muted">jofizcd · jofizcd/Soul-of-Waifu</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft (EXE · 110,5 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag linux-tag" title="Possui instalador para Linux (AppImage · 203,0 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 139,3 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v3.0.8</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="jofizcd/Soul-of-Waifu" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://jofizcd.github.io/soul-of-waifu-site/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/jofizcd/Soul-of-Waifu" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 1.550</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 91</b><span>forks</span></div>
+      <div class="metric"><b>TypeScript</b><span>linguagem</span></div>
+      <div class="metric"><b>—</b><span>licença</span></div>
+      <div class="metric"><b>26/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v3.0.8</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe · v3.0.8 · 110,5 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card linux-card" data-os="linux"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> <strong>Linux</strong></span><span class="tag">AppImage</span></div><div class="muted os-card-meta">Soul-of-Waifu_3.0.8_linux-x86_64.AppImage · v3.0.8 · 203,0 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_linux-x86_64.AppImage" download rel="noopener">⬇ Baixar para Linux</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">Soul-of-Waifu_3.0.8_darwin-aarch64.dmg · v3.0.8 · 139,3 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/jofizcd/Soul-of-Waifu/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como instalar Soul-of-Waifu como app no Android (versão Web / PWA)</h3><p>Este programa funciona pelo navegador e não precisa de um instalador .apk separado. Você pode instalá-lo na tela inicial do Android como aplicativo web:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://jofizcd.github.io/soul-of-waifu-site/" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo para abrir Soul-of-Waifu no Chrome (ou Edge/Firefox) no Android.</li><li>Toque no menu (⋮) no canto superior direito do navegador.</li><li>Selecione Instalar aplicativo ou Adicionar à tela inicial e confirme.</li><li>O atalho de Soul-of-Waifu aparecerá na tela inicial e abrirá em tela cheia como um app.</li></ol></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Soul-of-Waifu no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Baixe Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Baixe Soul-of-Waifu_3.0.8_linux-x86_64.AppImage e dê permissão de execução: chmod +x Soul-of-Waifu_3.0.8_linux-x86_64.AppImage &amp;&amp; ./Soul-of-Waifu_3.0.8_linux-x86_64.AppImage</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Abra Soul-of-Waifu_3.0.8_darwin-aarch64.dmg e arraste Soul-of-Waifu para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v3.0.8</span><span class="muted">Publicado em 26/12/2026</span></div><a class="btn tiny" href="https://github.com/jofizcd/Soul-of-Waifu/releases/tag/v3.0.8" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">v3.0.8 - Soul Solstice</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## What's Changed
+
+### SoW Live Studio — Neural rig
+
+- Turn a PNG portrait into a layered avatar. Mark the head, fringe and optional arms, then choose which parts to generate. Automatic1111 and ComfyUI use your current checkpoint.
+- Generate six eye expressions for both eyes, seven mouth shapes, brows and separate irises. For detailed portraits, generate all six eye states together to preserve the original lash contours, iris color and highlights.
+- Inspect and retry individual regions. Pause between jobs and resume from a local draft. Generated sprites replace the selected automatic sprites in a copy, keeping the original project editable.
+- Preview eye and mouth states individually in Layers. Hide irises temporarily to inspect the eyelids. You can also regenerate irises or add them to a model that lacks separate gaze layers.
+- Preview expressions, gestures and hair physics before saving. Studio checks the silhouette and motion transforms. Sleeve separation is experimental and works best with relaxed arms clear of the torso.
+- Neck and fringe cuts start disabled on opaque backgrounds to avoid moving parts of the scenery with the head.
+- The wizard starts with your global language model provider. Choose another provider and model without changing chat settings. Prompt planning uses project metadata. Enable Vision to send the portrait to the language model.
+- Added ComfyUI API workflows with reference inputs, optional See-through layer import through the bundled SoW Live Layers node, and aligned PSD import and export.
+- Fixed Forge image generation errors caused by invalid sampling steps. Studio falls back to 20 steps.
+
+### SoW Live Studio — editing and rigging
+
+- A compact workspace, contextual inspector and canvas-only view leave more room for the avatar. Added a parts checklist and localized motion names. Export tools are in the project menu.
+- PNG import guides you through facial landmarks, speech testing and saving. Improved eye and mouth detection under dark bangs and on tall transparent artwork. Fixed the mouth pivot after detection.
+- Cutout now opens with the complete face after markup. You can copy parts from the portrait or edit a single layer. Studio reconstructs missing eyes and mouths from saved layers when the original PNG is unavailable.
+- Facial landmarks, joints and poses have separate controls. Joint handles follow the pointer immediately, with skeleton updates on release. Advanced angle, inverse kinematics and arm controls remain available.
+- PSD mapping now shows thumbnails. Apply automatic hair physics or choose presets for bangs, long hair, fabric and pendants.
+- Test mouth shapes with an audio file in the Face tab. Automatic blinks no longer interrupt eye previews.
+- Scrub motions and adjust fades in the inspector. Previews loop as they do in chat. Motions that need missing limb bindings remain available in the full list.
+- Saving now accounts for edits made during a save. If saving fails, Studio keeps the current project open. Existing .sowlive and .sowproj files remain supported.
+
+### SoW Live — expressions and movement
+
+- Eyes, irises, brows and lips follow the face during head tilts and emotional reactions. Irises stay behind the lids. Fixed jumps during blinks and reduced unwanted hair and skin in eyebrow cutouts.
+- Anger and fear use posture, brows, eyelids and gaze. Removed automatic shaking. Speech adds subtle head and torso movement, with quieter pauses at rest.
+- Fixed doubled emotional reactions in chat and extra gestures during speech in Soul Companion. Torso movement fades at the waist to keep the lower body steady.
+- Loops blend smoothly. Interrupted gestures and one-shot animations fade from their last pose. Setting breath or sway to zero now stops that movement.
+- New avatars have a wrist-led wave, a softer reach and a distinct folded-arm pose. Removed kick and stomp from new presets. Existing projects keep their motions.
+- Improved shoulder tracking, sleev</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.dmg" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_darwin-aarch64.dmg</a><span class="muted">139,3 MB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_linux-x86_64.AppImage" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_linux-x86_64.AppImage</a><span class="muted">203,0 MB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_linux-x86_64.deb" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_linux-x86_64.deb</a><span class="muted">185,0 MB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe</a><span class="muted">110,5 MB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-darwin-aarch64.json" download rel="noopener">⬇ latest-darwin-aarch64.json</a><span class="muted">724 B</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-linux-x86_64.json" download rel="noopener">⬇ latest-linux-x86_64.json</a><span class="muted">734 B</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-windows-x86_64.json" download rel="noopener">⬇ latest-windows-x86_64.json</a><span class="muted">735 B</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest.json" download rel="noopener">⬇ latest.json</a><span class="muted">2 KB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz</a><span class="muted">138,3 MB</span></li><li class="asset-item"><a href="https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz.sig" download rel="noopener">⬇ Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz.sig</a><span class="muted">412 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">🌌 Soul of Waifu is a desktop roleplay &amp; AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop RPGs with an AI Game Master, build animated 2.5D/VRM avatars, and bring your companions to the desktop — powered by local or cloud AI.</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai">#ai</a><a class="tag" href="../../../index.html?q=ai-companion">#ai-companion</a><a class="tag" href="../../../index.html?q=ai-girlfriend">#ai-girlfriend</a><a class="tag" href="../../../index.html?q=ai-roleplay">#ai-roleplay</a><a class="tag" href="../../../index.html?q=ai-rpg-engine">#ai-rpg-engine</a><a class="tag" href="../../../index.html?q=ai-vtuber">#ai-vtuber</a><a class="tag" href="../../../index.html?q=ai-waifu">#ai-waifu</a><a class="tag" href="../../../index.html?q=anime">#anime</a><a class="tag" href="../../../index.html?q=character-ai">#character-ai</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=desktop-waifu">#desktop-waifu</a><a class="tag" href="../../../index.html?q=live2d">#live2d</a><a class="tag" href="../../../index.html?q=llamacpp">#llamacpp</a><a class="tag" href="../../../index.html?q=local-llm">#local-llm</a><a class="tag" href="../../../index.html?q=neurosama">#neurosama</a><a class="tag" href="../../../index.html?q=roleplay">#roleplay</a><a class="tag" href="../../../index.html?q=soul-of-waifu">#soul-of-waifu</a><a class="tag" href="../../../index.html?q=virtual-girlfriend">#virtual-girlfriend</a><a class="tag" href="../../../index.html?q=vrm">#vrm</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">10 leituras · 1.550 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="jofizcd/Soul-of-Waifu" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://jofizcd.github.io/soul-of-waifu-site/" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "jofizcd/Soul-of-Waifu", "name": "Soul-of-Waifu", "owner": "jofizcd", "description": "🌌 Soul of Waifu is a desktop roleplay & AI companion app. Create characters, chat and call them, bring them together in group rooms, play tabletop RPGs with an AI Game Master, build animated 2.5D/VRM avatars, and bring your companions to the desktop — powered by local or cloud AI.", "html_url": "https://github.com/jofizcd/Soul-of-Waifu", "homepage": "https://jofizcd.github.io/soul-of-waifu-site/", "stars": 1550, "forks": 91, "language": "TypeScript", "topics": ["ai", "ai-companion", "ai-girlfriend", "ai-roleplay", "ai-rpg-engine", "ai-vtuber", "ai-waifu", "anime", "character-ai", "chatbot", "desktop-app", "desktop-waifu", "live2d", "llamacpp", "local-llm", "neurosama", "roleplay", "soul-of-waifu", "virtual-girlfriend", "vrm"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/103282270?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-29T14:31:32Z", "last_pushed": "2026-12-26T20:21:34Z", "created_at": "2023-09-02T14:43:26Z", "updated_at": "2026-12-29T11:27:31Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T10:09:05Z", "release_tag": "v3.0.8", "release_name": "v3.0.8 - Soul Solstice", "release_body": "## What's Changed\r\n\r\n### SoW Live Studio — Neural rig\r\n\r\n- Turn a PNG portrait into a layered avatar. Mark the head, fringe and optional arms, then choose which parts to generate. Automatic1111 and ComfyUI use your current checkpoint.\r\n- Generate six eye expressions for both eyes, seven mouth shapes, brows and separate irises. For detailed portraits, generate all six eye states together to preserve the original lash contours, iris color and highlights.\r\n- Inspect and retry individual regions. Pause between jobs and resume from a local draft. Generated sprites replace the selected automatic sprites in a copy, keeping the original project editable.\r\n- Preview eye and mouth states individually in Layers. Hide irises temporarily to inspect the eyelids. You can also regenerate irises or add them to a model that lacks separate gaze layers.\r\n- Preview expressions, gestures and hair physics before saving. Studio checks the silhouette and motion transforms. Sleeve separation is experimental and works best with relaxed arms clear of the torso.\r\n- Neck and fringe cuts start disabled on opaque backgrounds to avoid moving parts of the scenery with the head.\r\n- The wizard starts with your global language model provider. Choose another provider and model without changing chat settings. Prompt planning uses project metadata. Enable Vision to send the portrait to the language model.\r\n- Added ComfyUI API workflows with reference inputs, optional See-through layer import through the bundled SoW Live Layers node, and aligned PSD import and export.\r\n- Fixed Forge image generation errors caused by invalid sampling steps. Studio falls back to 20 steps.\r\n\r\n### SoW Live Studio — editing and rigging\r\n\r\n- A compact workspace, contextual inspector and canvas-only view leave more room for the avatar. Added a parts checklist and localized motion names. Export tools are in the project menu.\r\n- PNG import guides you through facial landmarks, speech testing and saving. Improved eye and mouth detection under dark bangs and on tall transparent artwork. Fixed the mouth pivot after detection.\r\n- Cutout now opens with the complete face after markup. You can copy parts from the portrait or edit a single layer. Studio reconstructs missing eyes and mouths from saved layers when the original PNG is unavailable.\r\n- Facial landmarks, joints and poses have separate controls. Joint handles follow the pointer immediately, with skeleton updates on release. Advanced angle, inverse kinematics and arm controls remain available.\r\n- PSD mapping now shows thumbnails. Apply automatic hair physics or choose presets for bangs, long hair, fabric and pendants.\r\n- Test mouth shapes with an audio file in the Face tab. Automatic blinks no longer interrupt eye previews.\r\n- Scrub motions and adjust fades in the inspector. Previews loop as they do in chat. Motions that need missing limb bindings remain available in the full list.\r\n- Saving now accounts for edits made during a save. If saving fails, Studio keeps the current project open. Existing .sowlive and .sowproj files remain supported.\r\n\r\n### SoW Live — expressions and movement\r\n\r\n- Eyes, irises, brows and lips follow the face during head tilts and emotional reactions. Irises stay behind the lids. Fixed jumps during blinks and reduced unwanted hair and skin in eyebrow cutouts.\r\n- Anger and fear use posture, brows, eyelids and gaze. Removed automatic shaking. Speech adds subtle head and torso movement, with quieter pauses at rest.\r\n- Fixed doubled emotional reactions in chat and extra gestures during speech in Soul Companion. Torso movement fades at the waist to keep the lower body steady.\r\n- Loops blend smoothly. Interrupted gestures and one-shot animations fade from their last pose. Setting breath or sway to zero now stops that movement.\r\n- New avatars have a wrist-led wave, a softer reach and a distinct folded-arm pose. Removed kick and stomp from new presets. Existing projects keep their motions.\r\n- Improved shoulder tracking, sleev", "release_date": "2026-12-26T21:35:52Z", "release_url": "https://github.com/jofizcd/Soul-of-Waifu/releases/tag/v3.0.8", "release_prerelease": 0, "release_assets": [{"name": "Soul-of-Waifu_3.0.8_darwin-aarch64.dmg", "size": 146054866, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.dmg"}, {"name": "Soul-of-Waifu_3.0.8_linux-x86_64.AppImage", "size": 212859384, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_linux-x86_64.AppImage"}, {"name": "Soul-of-Waifu_3.0.8_linux-x86_64.deb", "size": 194025362, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_linux-x86_64.deb"}, {"name": "Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe", "size": 115902787, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_windows-x86_64-setup.exe"}, {"name": "latest-darwin-aarch64.json", "size": 724, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-darwin-aarch64.json"}, {"name": "latest-linux-x86_64.json", "size": 734, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-linux-x86_64.json"}, {"name": "latest-windows-x86_64.json", "size": 735, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest-windows-x86_64.json"}, {"name": "latest.json", "size": 1931, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/latest.json"}, {"name": "Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz", "size": 144984025, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz"}, {"name": "Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz.sig", "size": 412, "url": "https://github.com/jofizcd/Soul-of-Waifu/releases/download/v3.0.8/Soul-of-Waifu_3.0.8_darwin-aarch64.app.tar.gz.sig"}], "android_stores": [], "snapshots": [{"stars": 1549, "forks": 91, "issues": 5, "at": "2026-12-27T22:52:19Z"}, {"stars": 1549, "forks": 91, "issues": 5, "at": "2026-12-28T02:47:59Z"}, {"stars": 1549, "forks": 91, "issues": 5, "at": "2026-12-28T09:48:22Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-28T21:42:30Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-28T22:42:19Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-28T23:21:13Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-29T04:13:17Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-29T08:30:22Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-29T13:01:52Z"}, {"stars": 1550, "forks": 91, "issues": 5, "at": "2026-12-29T14:31:26Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn primary tiny" href="https://github.com/sponsors/leonardogomessantoslaina" target="_blank" rel="noopener">💖 GitHub Sponsors ↗</a><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

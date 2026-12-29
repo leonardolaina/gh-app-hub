@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>Auto-GPT-ZH · GitHub App Hub</title>
+<meta name="description" content="Auto-GPT-ZH: Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/kaqijiang/Auto-GPT-ZH/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Auto-GPT-ZH · GitHub App Hub">
+<meta property="og:description" content="Auto-GPT-ZH: Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/kaqijiang/Auto-GPT-ZH/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/16452607?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Auto-GPT-ZH · GitHub App Hub">
+<meta name="twitter:description" content="Auto-GPT-ZH: Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/16452607?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Auto-GPT-ZH","operatingSystem":"Cross-platform","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/kaqijiang/Auto-GPT-ZH/","description":"Auto-GPT-ZH: Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"3.0","image":"https://avatars.githubusercontent.com/u/16452607?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/16452607?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>Auto-GPT-ZH</h1>
+          <div class="muted">kaqijiang · kaqijiang/Auto-GPT-ZH</div>
+          <div class="detail-badges"><span class="tag cli-tag" title="Instalação e uso via linha de comando (terminal / PowerShell / Termux)">&gt;_ Linha de comando</span><span class="release-tag">3.0</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="kaqijiang/Auto-GPT-ZH" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        
+        <a class="btn primary" id="detail-gh-btn" href="https://github.com/kaqijiang/Auto-GPT-ZH" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 2.457</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 378</b><span>forks</span></div>
+      <div class="metric"><b>Python</b><span>linguagem</span></div>
+      <div class="metric"><b>—</b><span>licença</span></div>
+      <div class="metric"><b>15/08/2025</b><span>atualizado</span></div>
+      <div class="metric"><b>27/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão 3.0</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid" hidden></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto não disponibilizou um arquivo .apk nas releases do GitHub. Veja abaixo como baixar ou usar no Android e no computador.</span><a class="btn tiny" href="https://github.com/kaqijiang/Auto-GPT-ZH/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como rodar Auto-GPT-ZH no Android (via Termux)</h3><p>Este repositório é uma ferramenta de terminal, biblioteca ou programa para PC/servidor (Python), por isso não possui instalador .apk nativo. Você pode executá-lo no Android pelo terminal Linux Termux:</p><div class="store-links" id="android-store-links" hidden></div><ol class="guide-steps"><li>Instale o app Termux no Android baixando pelo F-Droid (evite a versão desatualizada da Play Store).</li><li>Abra o Termux e execute os comandos abaixo para instalar as dependências de Python e baixar o projeto.</li><li>Siga as instruções de uso no README acima para executar o programa.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git python
+git clone https://github.com/kaqijiang/Auto-GPT-ZH.git
+cd Auto-GPT-ZH</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar Auto-GPT-ZH no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Sem instalador .exe/.msi pronto nas releases. Você pode abrir pelo navegador (se houver versão Web), procurar no winget (winget search Auto-GPT-ZH) ou clonar via PowerShell/Git: git clone https://github.com/kaqijiang/Auto-GPT-ZH.git</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/kaqijiang/Auto-GPT-ZH.git (Python)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Sem pacote .dmg/.pkg pronto nas releases. Procure no Homebrew (brew search Auto-GPT-ZH) ou rode via Terminal: git clone https://github.com/kaqijiang/Auto-GPT-ZH.git</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">3.0</span><span class="muted">Publicado em 04/05/2023</span></div><a class="btn tiny" href="https://github.com/kaqijiang/Auto-GPT-ZH/releases/tag/3.0" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><h3 class="release-title">V3.0</h3><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">同时增加了网页中文版
+https://www.autogpt-zh.com/
+
+欢迎参与如何使用AI工作学习创作的建设
+https://nhrvt0kw31.feishu.cn/wiki/TjZuwJtnfisaqwkRtI4cDQyVngb
+
+自v0.2.2以来，已经过去了一周多，共有275个拉取请求，我们很高兴地宣布v0.3.0的发布！从现在起，我们将专注于重大改进，而不是错误修复，因为我们觉得稳定已经达到了合理的水平。剩下的大多数问题都与即时生成和内存系统的限制有关，这将是我们在下一个版本中努力的重点。
+
+
+
+集锦✨
+
+插件🔌
+
+现在，第三方开发人员可以通过编写插件来扩展AutoGPT的功能。
+
+您想让自动GPT访问您的日历还是打开车库门？为它编写一个插件！
+
+请注意，插件接口不稳定，随着我们添加更多功能，可能会更改为v0.3.1和v0.4.0
+
+https://github.com/Significant-Gravitas/Auto-GPT-Plugins#plugins-在存储库中
+
+
+
+文档📖 - https://docs.agpt.co/
+
+文档已更新，现在可以在上找到https://docs.agpt.co/.RTFM！：）
+
+
+
+测试驱动开发🧪
+
+有很多提案，但如何知道哪些提案真正改善了Auto GPT？为了更好地集中精力，我们的测试现在包括挑战，例如记忆挑战（1到10级）。
+
+AutoGPT可以达到4级。任何摇滚明星开发人员都能将其提升到5级或10级吗？
+
+
+
+简化提示💬
+
+自动GPT与自动初始提示生成器一起使用变得容易多了。
+
+只需说出您想要的内容，例如“make pong”，剩下的内容将由Auto GPT（尝试）完成。
+
+
+
+自我反馈🔍
+
+这一功能使人工智能能够进行反思，并通过考虑自己的内部评估来提高其思维、计划和推理能力。若要使用此功能，请在自动GPT要求输入时输入“S”键。
+
+
+
+内存管理🧠
+
+为了更好地保持人工智能的正常运行，Auto GPT现在维护先前交互的运行摘要。
+
+每次交互后，都会更新此摘要。通过这种方式，自动GPT在工作时会记住什么是必不可少的。
+
+
+
+幕后
+
+以上是您作为用户所看到的变化的亮点，但这只是冰山一角。
+
+在幕后，核心团队一直在重组代码库并组织自己。
+
+我们正在偿还早期积累的技术债务。还有更多的事情要做。
+
+
+
+更改内容的完整列表
+
+插件支持由@BillSchumacher在#757中提供
+
+#2467中@ntindle为PR制作的衬衫尺寸标签
+
+修复#2605中@Pwuts的衬衫尺码工作流权限
+
+1986年@richbeales更新docker hub镜像推送操作
+
+由@juanignacioronca在#2272中稳定
+
+在#2669中由@k-boikov在docker构建中包含openapi python客户端
+
+修复自述文件/run.sh启动-&gt;/run.sh由@chenfengyanyyu在#2523中创作
+
+由@edcohen08在#2619中取消过期的正在进行的docker CI
+
+doc:在#2667中通过@egonm12更新git-clone命令以使用稳定分支
+
+使用包容性语言：由@riensen在#2644中将“blacklist”重命名为“denylist”，将“white list”重命名成“allowlist”
+
+将BeautifulSoup版本固定到#2680中@peterbanda的browse_website
+
+修复了@Pwuts在#2727中安装的#2654 spacy语言模型
+
+修复cwd！=时validate_json文件错误#2665中@mickjagger19的项目根目录
+
+在#2691中由@AndresCdo将缺少的大小参数添加到generate_image_with_dale
+
+修复#2753中@Nickfost的download_file命令的标签
+
+修复#2735中@lengweiping1983的拼写错误
+
+在#2628中通过@ntindle将覆盖率报告添加到CI管道
+
+如果@Pwuts在#2758中不存在azure.yaml，则进行load_azure_config throw
+
+docs:通过@chrisvxd在#2752中修复README中的小拼写错误
+
+在#2709中通过@Bsodoge更新README.md
+
+在#2705中通过@itsmarble添加show.env的说明
+
+由@AndresCdo在#2682中更新预提交版本
+
+改进README.md中的插件部分，以防止@riensen在#2651中出现依赖性错误
+
+在#2545中通过@cryptidv将版本选择添加到bug模板
+
+仅通过@lengweiping1983在#2313中调整参数顺序
+
+在#2788中通过@coditamar为每次新运行进行配置加载和覆盖
+
+@T-Higgins在#2785中更新README.md
+
+修复了@k-boikov在#2832中对错误模板yml的缩进
+
+修复#2406中@pkqs90的docker使用自述
+
+更新README.md（IMAGE_PROVIDER=sd=&gt;IMAGE_PROVIDER=huggingface），作者：@okunishinishi，位于#2802
+
+[Hotfix]修复#2771中@ntindle的覆盖工具
+
+通过@MikelCalvo在#2587中将操作系统信息添加到初始提示中
+
+更新readme，通过@BuildEverything在#2837中更清楚地描述平台之间的使用情况
+
+如果@jlxip在#2558中可用，请使用readline
+
+在#2205中添加@rocks6的文件操作测试
+
+修复了@sudouser777在#2851中的拼写错误
+
+[feat]由@AndresCdo在#2679中更新milvus_memory_test.py错误日志
+
+在#2877中添加@ntindle的Cov代码
+
+添加了基本的微调器测试，并由@OmriGM在#2855中修改了微调器方法docstring
+
+文档：修复#2886中@didier durand在README.md中的拼写错误
+
+更新自述文件，在#2884中包含@minghinmatthewlam的Eleven Labs语音设置
+
+@didier durand在#22888中固定CONTRIBUTING.md的标题
+
+通过@gklab在#2756中调整file_operations.py代码格式
+
+修复（测试）：在#2904中@Torantulino在测试中更改配置值后恢复配置值
+
+在中通过@ntindle添加CodeCov CI覆盖要求</div></div>
+    <div id="release-assets" class="release-assets" hidden></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=auto-gpt">#auto-gpt</a><a class="tag" href="../../../index.html?q=autogpt">#autogpt</a><a class="tag" href="../../../index.html?q=chat-gpt">#chat-gpt</a><a class="tag" href="../../../index.html?q=chatbot">#chatbot</a><a class="tag" href="../../../index.html?q=chatgpt">#chatgpt</a><a class="tag" href="../../../index.html?q=chinese">#chinese</a><a class="tag" href="../../../index.html?q=chinese-simplified">#chinese-simplified</a><a class="tag" href="../../../index.html?q=chinese-translation">#chinese-translation</a><a class="tag" href="../../../index.html?q=gpt-3-5-turbo-api">#gpt-3-5-turbo-api</a><a class="tag" href="../../../index.html?q=gpt-35-turbo">#gpt-35-turbo</a><a class="tag" href="../../../index.html?q=gpt4-api">#gpt4-api</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">6 leituras · 2.457 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="kaqijiang/Auto-GPT-ZH" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn tonal dock-cta" id="dock-apk-cta" href="https://github.com/kaqijiang/Auto-GPT-ZH" target="_blank" rel="noopener">Ver no GitHub ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "kaqijiang/Auto-GPT-ZH", "name": "Auto-GPT-ZH", "owner": "kaqijiang", "description": "Auto-GPT中文版本及爱好者组织 同步更新原项目 AI领域创业 自媒体组织 用AI工作学习创作变现", "html_url": "https://github.com/kaqijiang/Auto-GPT-ZH", "homepage": "", "stars": 2457, "forks": 378, "language": "Python", "topics": ["auto-gpt", "autogpt", "chat-gpt", "chatbot", "chatgpt", "chinese", "chinese-simplified", "chinese-translation", "gpt-3-5-turbo-api", "gpt-35-turbo", "gpt4-api"], "license": null, "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/16452607?v=4", "source": "auto", "first_seen": "2026-12-27T22:52:33Z", "last_synced": "2026-12-29T14:31:32Z", "last_pushed": "2025-08-15T13:46:08Z", "created_at": "2023-04-18T02:47:49Z", "updated_at": "2026-12-28T08:04:52Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T09:49:03Z", "release_tag": "3.0", "release_name": "V3.0", "release_body": "同时增加了网页中文版\r\nhttps://www.autogpt-zh.com/\r\n\r\n欢迎参与如何使用AI工作学习创作的建设\r\nhttps://nhrvt0kw31.feishu.cn/wiki/TjZuwJtnfisaqwkRtI4cDQyVngb\r\n\r\n自v0.2.2以来，已经过去了一周多，共有275个拉取请求，我们很高兴地宣布v0.3.0的发布！从现在起，我们将专注于重大改进，而不是错误修复，因为我们觉得稳定已经达到了合理的水平。剩下的大多数问题都与即时生成和内存系统的限制有关，这将是我们在下一个版本中努力的重点。\r\n\r\n\r\n\r\n集锦✨\r\n\r\n插件🔌\r\n\r\n现在，第三方开发人员可以通过编写插件来扩展AutoGPT的功能。\r\n\r\n您想让自动GPT访问您的日历还是打开车库门？为它编写一个插件！\r\n\r\n请注意，插件接口不稳定，随着我们添加更多功能，可能会更改为v0.3.1和v0.4.0\r\n\r\nhttps://github.com/Significant-Gravitas/Auto-GPT-Plugins#plugins-在存储库中\r\n\r\n\r\n\r\n文档📖 - https://docs.agpt.co/\r\n\r\n文档已更新，现在可以在上找到https://docs.agpt.co/.RTFM！：）\r\n\r\n\r\n\r\n测试驱动开发🧪\r\n\r\n有很多提案，但如何知道哪些提案真正改善了Auto GPT？为了更好地集中精力，我们的测试现在包括挑战，例如记忆挑战（1到10级）。\r\n\r\nAutoGPT可以达到4级。任何摇滚明星开发人员都能将其提升到5级或10级吗？\r\n\r\n\r\n\r\n简化提示💬\r\n\r\n自动GPT与自动初始提示生成器一起使用变得容易多了。\r\n\r\n只需说出您想要的内容，例如“make pong”，剩下的内容将由Auto GPT（尝试）完成。\r\n\r\n\r\n\r\n自我反馈🔍\r\n\r\n这一功能使人工智能能够进行反思，并通过考虑自己的内部评估来提高其思维、计划和推理能力。若要使用此功能，请在自动GPT要求输入时输入“S”键。\r\n\r\n\r\n\r\n内存管理🧠\r\n\r\n为了更好地保持人工智能的正常运行，Auto GPT现在维护先前交互的运行摘要。\r\n\r\n每次交互后，都会更新此摘要。通过这种方式，自动GPT在工作时会记住什么是必不可少的。\r\n\r\n\r\n\r\n幕后\r\n\r\n以上是您作为用户所看到的变化的亮点，但这只是冰山一角。\r\n\r\n在幕后，核心团队一直在重组代码库并组织自己。\r\n\r\n我们正在偿还早期积累的技术债务。还有更多的事情要做。\r\n\r\n\r\n\r\n更改内容的完整列表\r\n\r\n插件支持由@BillSchumacher在#757中提供\r\n\r\n#2467中@ntindle为PR制作的衬衫尺寸标签\r\n\r\n修复#2605中@Pwuts的衬衫尺码工作流权限\r\n\r\n1986年@richbeales更新docker hub镜像推送操作\r\n\r\n由@juanignacioronca在#2272中稳定\r\n\r\n在#2669中由@k-boikov在docker构建中包含openapi python客户端\r\n\r\n修复自述文件/run.sh启动->/run.sh由@chenfengyanyyu在#2523中创作\r\n\r\n由@edcohen08在#2619中取消过期的正在进行的docker CI\r\n\r\ndoc:在#2667中通过@egonm12更新git-clone命令以使用稳定分支\r\n\r\n使用包容性语言：由@riensen在#2644中将“blacklist”重命名为“denylist”，将“white list”重命名成“allowlist”\r\n\r\n将BeautifulSoup版本固定到#2680中@peterbanda的browse_website\r\n\r\n修复了@Pwuts在#2727中安装的#2654 spacy语言模型\r\n\r\n修复cwd！=时validate_json文件错误#2665中@mickjagger19的项目根目录\r\n\r\n在#2691中由@AndresCdo将缺少的大小参数添加到generate_image_with_dale\r\n\r\n修复#2753中@Nickfost的download_file命令的标签\r\n\r\n修复#2735中@lengweiping1983的拼写错误\r\n\r\n在#2628中通过@ntindle将覆盖率报告添加到CI管道\r\n\r\n如果@Pwuts在#2758中不存在azure.yaml，则进行load_azure_config throw\r\n\r\ndocs:通过@chrisvxd在#2752中修复README中的小拼写错误\r\n\r\n在#2709中通过@Bsodoge更新README.md\r\n\r\n在#2705中通过@itsmarble添加show.env的说明\r\n\r\n由@AndresCdo在#2682中更新预提交版本\r\n\r\n改进README.md中的插件部分，以防止@riensen在#2651中出现依赖性错误\r\n\r\n在#2545中通过@cryptidv将版本选择添加到bug模板\r\n\r\n仅通过@lengweiping1983在#2313中调整参数顺序\r\n\r\n在#2788中通过@coditamar为每次新运行进行配置加载和覆盖\r\n\r\n@T-Higgins在#2785中更新README.md\r\n\r\n修复了@k-boikov在#2832中对错误模板yml的缩进\r\n\r\n修复#2406中@pkqs90的docker使用自述\r\n\r\n更新README.md（IMAGE_PROVIDER=sd=>IMAGE_PROVIDER=huggingface），作者：@okunishinishi，位于#2802\r\n\r\n[Hotfix]修复#2771中@ntindle的覆盖工具\r\n\r\n通过@MikelCalvo在#2587中将操作系统信息添加到初始提示中\r\n\r\n更新readme，通过@BuildEverything在#2837中更清楚地描述平台之间的使用情况\r\n\r\n如果@jlxip在#2558中可用，请使用readline\r\n\r\n在#2205中添加@rocks6的文件操作测试\r\n\r\n修复了@sudouser777在#2851中的拼写错误\r\n\r\n[feat]由@AndresCdo在#2679中更新milvus_memory_test.py错误日志\r\n\r\n在#2877中添加@ntindle的Cov代码\r\n\r\n添加了基本的微调器测试，并由@OmriGM在#2855中修改了微调器方法docstring\r\n\r\n文档：修复#2886中@didier durand在README.md中的拼写错误\r\n\r\n更新自述文件，在#2884中包含@minghinmatthewlam的Eleven Labs语音设置\r\n\r\n@didier durand在#22888中固定CONTRIBUTING.md的标题\r\n\r\n通过@gklab在#2756中调整file_operations.py代码格式\r\n\r\n修复（测试）：在#2904中@Torantulino在测试中更改配置值后恢复配置值\r\n\r\n在中通过@ntindle添加CodeCov CI覆盖要求", "release_date": "2023-05-04T05:53:48Z", "release_url": "https://github.com/kaqijiang/Auto-GPT-ZH/releases/tag/3.0", "release_prerelease": 0, "release_assets": [], "android_stores": [], "snapshots": [{"stars": 2455, "forks": 379, "issues": 1, "at": "2026-12-27T22:52:19Z"}, {"stars": 2457, "forks": 379, "issues": 1, "at": "2026-12-28T09:48:22Z"}, {"stars": 2457, "forks": 378, "issues": 1, "at": "2026-12-28T22:42:19Z"}, {"stars": 2457, "forks": 378, "issues": 1, "at": "2026-12-29T04:13:17Z"}, {"stars": 2457, "forks": 378, "issues": 1, "at": "2026-12-29T08:30:22Z"}, {"stars": 2457, "forks": 378, "issues": 1, "at": "2026-12-29T14:31:26Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn primary tiny" href="https://github.com/sponsors/leonardogomessantoslaina" target="_blank" rel="noopener">💖 GitHub Sponsors ↗</a><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>try{var _cs=localStorage.getItem("color-scheme");if(_cs==="light"||_cs==="dark")document.querySelector('meta[name="color-scheme"]').content=_cs;}catch(e){}</script>
+<title>aiworkdeck · GitHub App Hub</title>
+<meta name="description" content="aiworkdeck: Open-source AI workspace for legal &amp; document work: native Word tracked changes, linked sources, Git history, local MCP server &amp; plugin SDK. 开源法律 AI 文…">
+<link rel="canonical" href="https://leonardogomessantoslaina.github.io/gh-app-hub/app/AI-WorkDeck/aiworkdeck/">
+<meta property="og:site_name" content="GitHub App Hub">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="aiworkdeck · GitHub App Hub">
+<meta property="og:description" content="aiworkdeck: Open-source AI workspace for legal &amp; document work: native Word tracked changes, linked sources, Git history, local MCP server &amp; plugin SDK. 开源法律 AI 文…">
+<meta property="og:url" content="https://leonardogomessantoslaina.github.io/gh-app-hub/app/AI-WorkDeck/aiworkdeck/">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/340410259?v=4">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="aiworkdeck · GitHub App Hub">
+<meta name="twitter:description" content="aiworkdeck: Open-source AI workspace for legal &amp; document work: native Word tracked changes, linked sources, Git history, local MCP server &amp; plugin SDK. 开源法律 AI 文…">
+<meta name="twitter:image" content="https://avatars.githubusercontent.com/u/340410259?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"aiworkdeck","operatingSystem":"Windows, macOS","applicationCategory":"UtilitiesApplication","url":"https://leonardogomessantoslaina.github.io/gh-app-hub/app/AI-WorkDeck/aiworkdeck/","description":"aiworkdeck: Open-source AI workspace for legal & document work: native Word tracked changes, linked sources, Git history, local MCP server & plugin SDK. 开源法律 AI 文档工作台","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"softwareVersion":"v0.98.1","image":"https://avatars.githubusercontent.com/u/340410259?v=4"}</script>
+<link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
+<link rel="stylesheet" href="../../../style.css?v=23" onerror="this.onerror=null;this.href='https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?v=23'">
+<link rel="manifest" href="../../../manifest.json">
+<meta name="theme-color" content="#0c0f14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App Hub">
+<link rel="icon" type="image/png" sizes="192x192" href="../../../icon-192.png">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html"><span class="logo" aria-hidden="true">◈</span> App Hub</a>
+  <nav aria-label="Navegação principal">
+    <a href="../../../index.html">🧭 Explorar</a><a href="../../../index.html?tab=charts">🏆 Top Charts</a><a href="../../../ia/index.html">✨ IA</a><a href="../../../index.html?tab=library">📚 Biblioteca <span class="nav-badge" id="nav-fav-badge" hidden></span></a>
+  </nav>
+  <div class="topbar-right">
+    
+    <button id="btn-notif" type="button" class="icon-btn notif-btn" popovertarget="notif-panel" aria-controls="notif-panel" aria-expanded="false" title="Notificações e novidades" aria-label="Notificações e novidades">
+      <span aria-hidden="true">🔔</span>
+      <span class="notif-badge" id="notif-badge" hidden></span>
+    </button>
+    <button id="btn-theme" type="button" class="icon-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema claro e escuro">
+      <span class="theme-light-label" aria-hidden="true">☀️</span>
+      <span class="theme-dark-label" aria-hidden="true">🌙</span>
+    </button>
+    <button id="btn-auth" type="button" class="btn tiny tonal auth-btn" command="show-modal" commandfor="auth-dialog" title="Entrar com Google, GitHub ou E-mail" aria-label="Entrar na sua conta">
+      <span aria-hidden="true">👤</span><span class="auth-btn-label">Entrar</span>
+    </button>
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download title="Baixar o aplicativo Android do GitHub App Hub">⬇ App APK</a>
+    <button id="btn-install" type="button" class="btn tiny" hidden title="Instalar este site como aplicativo">Instalar</button>
+  </div>
+</header>
+<section id="notif-panel" class="notif-panel" popover="auto" role="region" aria-label="Notificações e novidades">
+  <div class="notif-head">
+    <strong>Notificações</strong>
+    <div class="notif-head-actions">
+      <button type="button" class="btn tiny" id="notif-mark-read" hidden>Marcar lidas</button>
+      <button type="button" class="icon-btn notif-close" id="notif-close" popovertarget="notif-panel" popovertargetaction="hide" aria-label="Fechar notificações">✕</button>
+    </div>
+  </div>
+  <div id="notif-body" class="notif-body">
+    <p class="muted notif-loading">Carregando novidades…</p>
+  </div>
+</section>
+<main>
+<div id="app-update-banner" class="app-update-banner" role="region" aria-label="Atualização do App Hub" hidden></div>
+
+
+<a class="back" href="../../../index.html">← Voltar ao catálogo</a>
+<section class="detail">
+  <div class="detail-hero">
+    <div class="detail-head">
+      <div class="detail-title">
+        <img src="https://avatars.githubusercontent.com/u/340410259?v=4" alt="" width="68" height="68" class="avatar">
+        <div>
+          <h1>aiworkdeck</h1>
+          <div class="muted">AI-WorkDeck · AI-WorkDeck/aiworkdeck</div>
+          <div class="detail-badges"><span class="tag win-tag" title="Possui instalador para Microsoft (EXE · 593,8 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft</span><span class="tag mac-tag" title="Possui instalador para macOS (DMG · 499,9 MB) — abra a página para baixar"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS</span><span class="tag web-tag" title="Acesso pelo navegador (Web / PWA) — funciona em qualquer sistema">🌐 Web (Navegador)</span><span class="release-tag">v0.98.1</span></div>
+        </div>
+      </div>
+      <div class="detail-actions" id="detail-actions">
+        
+        <button type="button" class="btn fav-btn" id="detail-fav-btn" data-fav="AI-WorkDeck/aiworkdeck" aria-pressed="false">☆ Salvar</button>
+        <button type="button" class="btn" id="btn-share">Compartilhar</button>
+        <a class="btn tonal" href="https://workdeck.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+        <a class="btn" id="detail-gh-btn" href="https://github.com/AI-WorkDeck/aiworkdeck" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="metrics">
+      <div class="metric"><b>★ 207</b><span>estrelas</span></div>
+      <div class="metric"><b>⑂ 40</b><span>forks</span></div>
+      <div class="metric"><b>JavaScript</b><span>linguagem</span></div>
+      <div class="metric"><b>AGPL-3.0</b><span>licença</span></div>
+      <div class="metric"><b>29/12/2026</b><span>atualizado</span></div>
+      <div class="metric"><b>28/12/2026</b><span>no hub desde</span></div>
+    </div>
+  </div>
+
+  <section class="panel release-panel" id="release-section" aria-labelledby="release-heading">
+    <div class="panel-head">
+      <h2 id="release-heading">Último release e downloads por sistema</h2>
+      <span class="muted" id="release-meta">Versão v0.98.1</span>
+    </div>
+    <div id="desktop-downloads" class="platform-grid"><div class="os-card win-card" data-os="windows"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> <strong>Microsoft</strong></span><span class="tag">EXE</span></div><div class="muted os-card-meta">AI.WorkDeck.Setup.0.98.1.exe · v0.98.1 · 593,8 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck.Setup.0.98.1.exe" download rel="noopener">⬇ Baixar para Microsoft</a></div><div class="os-card mac-card" data-os="macos"><div class="os-card-head"><span class="os-card-title"><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> <strong>macOS</strong></span><span class="tag">DMG</span></div><div class="muted os-card-meta">AI.WorkDeck-0.98.1-arm64.dmg · v0.98.1 · 499,9 MB</div><a class="btn primary tiny os-dl-btn" href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck-0.98.1-arm64.dmg" download rel="noopener">⬇ Baixar para macOS</a></div></div>
+    <div id="apk-download-box" class="apk-unavailable"><span>Este projeto disponibiliza instaladores para computador acima, mas não tem arquivo .apk para Android.</span><a class="btn tiny" href="https://github.com/AI-WorkDeck/aiworkdeck/releases" target="_blank" rel="noopener">Ver releases no GitHub ↗</a></div>
+    <div class="android-guide" id="android-guide"><h3>Como usar aiworkdeck no Android (modelo/ferramenta de IA)</h3><p>Projetos e modelos de IA geralmente não possuem arquivo .apk próprio porque exigem PC/GPU ou rodam em servidor. Veja as formas práticas de usar no Android:</p><div class="store-links" id="android-store-links"><a class="btn primary" href="https://workdeck.ai" target="_blank" rel="noopener">🌐 Abrir versão Web ↗</a></div><ol class="guide-steps"><li>Toque em Abrir versão Web ↗ abaixo se quiser acessar o site/interface oficial de aiworkdeck pelo navegador do Android.</li><li>Para rodar modelos de linguagem (GGUF) offline no Android: instale um app cliente como PocketPal AI ou ChatterUI e carregue uma versão quantizada do modelo.</li><li>Para modelos pesados ou interface completa: execute aiworkdeck no PC/servidor (seguindo o README) e acesse pelo navegador do Android usando Adicionar à tela inicial.</li><li>Se quiser testar ferramentas CLI em Python/C++ direto no celular, use o Termux (instalado via F-Droid) com os comandos abaixo.</li></ol><div class="cmd-wrap"><span class="copy"><button type="button" class="btn tiny copy-button" command="--copy" commandfor="termux-cmd">Copiar comandos</button><span class="copy-tip" role="status"></span></span><pre class="cmd-box" role="region" aria-label="Comandos para Termux no Android" tabindex="0"><code id="termux-cmd">pkg update &amp;&amp; pkg install -y git nodejs
+git clone https://github.com/AI-WorkDeck/aiworkdeck.git
+cd aiworkdeck</code></pre></div></div>
+    <details class="install-help desktop-guides" id="desktop-guide"><summary>Como instalar aiworkdeck no Microsoft, Linux e macOS</summary><ul class="os-guide-list"><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="9.5" height="9.5" fill="#F25022"/><rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00"/><rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF"/><rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900"/></svg> Microsoft:</strong> Baixe AI.WorkDeck.Setup.0.98.1.exe (EXE) acima e clique duas vezes para instalar. Se o Windows SmartScreen exibir aviso, clique em Mais informações → Executar assim mesmo.</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e293b" d="M12 2c-2.6 0-4.2 1.8-4.2 4.5 0 1.4.2 2.4-.5 3.6-1 1.7-2.6 3.5-2.6 6 0 2.3 1.7 4 4.1 4.4h6.4c2.4-.4 4.1-2.1 4.1-4.4 0-2.5-1.6-4.3-2.6-6-.7-1.2-.5-2.2-.5-3.6C16.2 3.8 14.6 2 12 2z"/><ellipse cx="12" cy="14.6" rx="4" ry="4.6" fill="#ffffff"/><circle cx="10.4" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="13.6" cy="6.2" r="1.1" fill="#ffffff"/><circle cx="10.5" cy="6.2" r=".5" fill="#0f172a"/><circle cx="13.5" cy="6.2" r=".5" fill="#0f172a"/><path fill="#f59e0b" d="M10.2 8.2c1.1.9 2.5.9 3.6 0-.5-.7-1.1-1-1.8-1s-1.3.3-1.8 1z"/><ellipse cx="8.6" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/><ellipse cx="15.4" cy="20.2" rx="2.4" ry="1.2" fill="#f59e0b"/></svg> Linux:</strong> Sem pacote pronto (.AppImage/.deb/.rpm) nas releases. Use pelo navegador ou compile/rode via terminal: git clone https://github.com/AI-WorkDeck/aiworkdeck.git (JavaScript)</li><li><strong><svg class="os-ico" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.62.71-1.16 1.86-1.01 2.96 1.07.08 2.16-.54 2.83-1.34z"/></svg> macOS:</strong> Abra AI.WorkDeck-0.98.1-arm64.dmg e arraste aiworkdeck para a pasta Aplicativos. Se o macOS bloquear por ser open source não assinado na App Store, clique com botão direito → Abrir (ou Ajustes → Privacidade e Segurança).</li></ul></details>
+    <div id="release-content"><div class="release-top"><div class="release-badges"><span class="release-tag">v0.98.1</span><span class="muted">Publicado em 27/12/2026</span></div><a class="btn tiny" href="https://github.com/AI-WorkDeck/aiworkdeck/releases/tag/v0.98.1" target="_blank" rel="noopener">Ver release no GitHub ↗</a></div><div class="release-notes" id="release-notes" role="region" aria-label="Notas do último release" tabindex="0">## ⚠️ 已知问题：这几种情况可能丢失内容 / Known issues: content can be lost in these cases
+
+**中文**
+
+1. **在「账户中的项目」里用「取回文件」取回过的文件，如果改过内容、又删进了回收站，再次取回同一份时，回收站里改过的那份可能被原来的内容盖掉。**
+   现在怎么避开：再次取回前先看回收站，有改过的那份就先还原，再给它换个名字，然后取回。这是 0.98.1 准备期间新发现的问题，将在 0.99.0 修复。
+2. **手机或其他设备传来的照片和文件，收到后如果改过内容、又删进了回收站，软件再次接收同一份时，回收站里改过的那份可能被原来的内容盖掉。接收位置上如果有项目里还没显示出来的同名文件，也可能被盖掉。**
+   现在怎么避开：收到的文件改过以后，删除前先把改过的内容另存一份到别的文件夹；不要自己往接收文件的文件夹里放同名文件。将在 0.99.0 修复。
+3. **Excel 单元格里正在输入、还没按回车的内容，自动保存时不会存进文件，界面也不会提示。在 Excel 单元格里打完字、还没按回车就关闭标签，这些字会丢失，同样没有提示。**
+   现在怎么避开：输入完先按回车，再保存、关闭文件。旧版也有这个问题，会在之后的版本修复。
+
+**English**
+
+1. **If you change a file you brought in with &quot;Retrieve file&quot; in &quot;Projects in your account&quot; and then move it to the Recycle Bin, retrieving the same file again can overwrite your changed copy with the original content.**
+   For now: check the Recycle Bin before retrieving again. If your changed copy is there, restore it, rename it, and then retrieve. We found this problem while preparing 0.98.1. A fix is planned for 0.99.0.
+2. **Photos and files sent from your phone or another device: if you change one after it arrives and then move it to the Recycle Bin, your changed copy can be overwritten with the original content when the app receives the same item again. A file with the same name that is already in the receiving folder but does not show in the project yet can also be overwritten.**
+   For now: before deleting a received file you have changed, save a copy of it in another folder. Do not put files with the same name into the receiving folder yourself. A fix is planned for 0.99.0.
+3. **Text in an Excel cell you are still typing in (before you press Enter) is not included when the app saves automatically, and no warning is shown. In a spreadsheet, if you close the tab while still typing in a cell (before you press Enter), that text is lost, also with no warning.**
+   For now: when you finish typing, press Enter first, then save and close the file. Earlier versions have the same problem. It will be fixed in a later version.
+
+0.98.0 列出的其他几种丢内容的情况，这一版都修好了，见下面的「修复」；第 1、2 条是新发现的。/ The other cases of lost content listed for 0.98.0 are fixed in this version; see &quot;Fixes&quot; below. Items 1 and 2 above are newly found.
+
+---
+
+## AI WorkDeck — 律师的 AI 原生工作台 / The lawyer's AI-native workstation
+
+**中文** · 桌面版「双击即用」：安装包已捆绑后端与精简 JRE，无需预装 PostgreSQL / Java。打开后即可编辑文档；登录 AI WorkDeck 账户后即可使用 AI。
+
+**English** · Desktop, double-click to run: the installer bundles the backend and a trimmed JRE — no PostgreSQL or Java setup. You can edit documents right away; sign in to an AI WorkDeck account to use AI.
+
+### 下载 / Downloads
+- **macOS · Apple Silicon (M 系列)** — `AI WorkDeck-&lt;ver&gt;-arm64.dmg`（已签名公证 / signed &amp; notarized）
+- **Windows · x64** — `AI WorkDeck Setup &lt;ver&gt;.exe`（已代码签名；SmartScreen 信誉随下载量累积，首批用户仍可能见到提示，点「更多信息 → 仍要运行」即可 / code-signed; SmartScreen reputation builds up with downloads, so early users may still see a prompt — choose &quot;More info → Run anyway&quot;）
+
+&gt; 已经装了 0.98.0 的，软件会自动下载这次更新，点「立即重启生效」即可。/ If you have 0.98.0, the app downloads this update by itself; choose &quot;Restart Now to Apply&quot;.
+
+&gt; 在 Windows 上从 0.97 或更早的版本更新：点「立即重启生效」后，软件会先退出，几分钟内没有窗口，装好后会自动打开（我们测试时约 4 分钟）。这段时间请不要关机，也不用手动打开。/ Updating from 0.97 or earlier on Windows: after you choose &quot;Restart Now to Apply&quot;, the app closes and shows no window for a few minutes, then opens by itself (about 4 minutes in our test). Please do not shut down the computer or open the app yourself during this time.
+
+&gt; 不提供 Intel Mac 安装包（依赖生态已停发 x86_64 预编译组件，2026-07-03 起）。/ No Intel Mac build (upstream dependencies no longer ship x86_64 binaries; since 2026-07-03).
+
+官网 / Website: https://www.aiworkdeck.com
+
+---
+
+## 0.98.1 更新说明（中文）
+
+这一版只修问题，没有新功能。
+
+**修复**
+- 在 PPT 文本框里用输入法打字后马上关闭标签，刚打的字现在也会存进文件。Excel 单元格里还没按回车的内容，这一版还没修好，会在之后的版本修复（见上面的已知问题第 3 条）。
+- 保存和关闭之前，会先把刚打的字交给文件；PPT 文本框里正在编辑的内容，会先结束编辑再保存。没有确认存上时，不再显示「已保存」，而是显示「刚改的内容还没有保存」，标签也不会关掉。
+- 只改文件名的大小写，不会再丢文件。导入一个和已有文件只差大小写的文件时，会自动加编号。
+- 文件存放在软件里的项目中，把文件夹改名后又使用原来的名字，两个文件夹里的同名文件不会再互相覆盖。
+- 上传、移动、复制、解压、改名和拖动排序时，不会再占用电脑文</div></div>
+    <div id="release-assets" class="release-assets"><h3>Arquivos disponíveis para download neste release</h3><ul class="asset-list"><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck.Setup.0.98.1.exe" download rel="noopener">⬇ AI.WorkDeck.Setup.0.98.1.exe</a><span class="muted">593,8 MB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck-0.98.1-arm64.dmg" download rel="noopener">⬇ AI.WorkDeck-0.98.1-arm64.dmg</a><span class="muted">499,9 MB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-backend-app-0.98.1.tar.gz" download rel="noopener">⬇ patch-backend-app-0.98.1.tar.gz</a><span class="muted">10,9 MB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-frontend-h5-0.98.1.tar.gz" download rel="noopener">⬇ patch-frontend-h5-0.98.1.tar.gz</a><span class="muted">8,2 MB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-zetaoffice-wrapper-0.98.1.tar.gz" download rel="noopener">⬇ patch-zetaoffice-wrapper-0.98.1.tar.gz</a><span class="muted">714 KB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest-cn.json" download rel="noopener">⬇ manifest-cn.json</a><span class="muted">193 KB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest-cn.json.sig" download rel="noopener">⬇ manifest-cn.json.sig</a><span class="muted">89 B</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest.json" download rel="noopener">⬇ manifest.json</a><span class="muted">193 KB</span></li><li class="asset-item"><a href="https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest.json.sig" download rel="noopener">⬇ manifest.json.sig</a><span class="muted">89 B</span></li></ul></div>
+  </section>
+
+  <section class="panel" aria-labelledby="about-heading">
+    <div class="panel-head">
+      <h2 id="about-heading">Sobre a aplicação</h2>
+      
+    </div>
+    <p class="about-text">Open-source AI workspace for legal &amp; document work: native Word tracked changes, linked sources, Git history, local MCP server &amp; plugin SDK. 开源法律 AI 文档工作台</p>
+    <div class="tags"><a class="tag" href="../../../index.html?q=ai-agents">#ai-agents</a><a class="tag" href="../../../index.html?q=ai-workspace">#ai-workspace</a><a class="tag" href="../../../index.html?q=desktop-app">#desktop-app</a><a class="tag" href="../../../index.html?q=document-ai">#document-ai</a><a class="tag" href="../../../index.html?q=document-management">#document-management</a><a class="tag" href="../../../index.html?q=electron">#electron</a><a class="tag" href="../../../index.html?q=law">#law</a><a class="tag" href="../../../index.html?q=legal">#legal</a><a class="tag" href="../../../index.html?q=legal-ai">#legal-ai</a><a class="tag" href="../../../index.html?q=legaltech">#legaltech</a><a class="tag" href="../../../index.html?q=libreoffice">#libreoffice</a><a class="tag" href="../../../index.html?q=llm">#llm</a><a class="tag" href="../../../index.html?q=mcp">#mcp</a><a class="tag" href="../../../index.html?q=mcp-server">#mcp-server</a><a class="tag" href="../../../index.html?q=ocr">#ocr</a><a class="tag" href="../../../index.html?q=plugin-system">#plugin-system</a><a class="tag" href="../../../index.html?q=rag">#rag</a><a class="tag" href="../../../index.html?q=self-hosted">#self-hosted</a><a class="tag" href="../../../index.html?q=spring-boot">#spring-boot</a><a class="tag" href="../../../index.html?q=vue">#vue</a></div>
+    <details class="readme-details" id="readme-box" hidden>
+      <summary>Ler documentação (README) do projeto</summary>
+      <div class="release-notes md-body" id="readme-md" role="region" aria-label="README do repositório" tabindex="0" hidden></div>
+      <pre class="readme" id="readme-pre" role="region" aria-label="README do repositório" tabindex="0"><code id="readme-code"></code></pre>
+    </details>
+  </section>
+
+  <section class="panel" id="similar-section" aria-labelledby="similar-heading" hidden>
+    <div class="panel-head">
+      <h2 id="similar-heading">Apps semelhantes</h2>
+      <span class="muted" id="similar-sub"></span>
+    </div>
+    <div class="similar-grid" id="similar-grid"></div>
+  </section>
+
+  
+  <section class="panel">
+    <div class="panel-head"><h2>Histórico de estrelas</h2><span class="muted">9 leituras · 207 agora</span></div>
+    <canvas id="stars-chart"></canvas>
+    
+  </section>
+</section>
+<div class="detail-dock" role="region" aria-label="Ações rápidas do aplicativo">
+  <a class="icon-btn" href="../../../index.html" title="Voltar" aria-label="Voltar">←</a>
+  <button type="button" class="icon-btn fav-btn" data-fav="AI-WorkDeck/aiworkdeck" aria-pressed="false" title="Salvar na biblioteca" aria-label="Salvar na biblioteca">☆</button>
+  <button type="button" class="icon-btn" data-share="1" title="Compartilhar" aria-label="Compartilhar">↗</button>
+  <a class="btn primary dock-cta" id="dock-apk-cta" href="https://workdeck.ai" target="_blank" rel="noopener">🌐 Abrir Web ↗</a>
+</div>
+<script>window.__APP__ = {"full_name": "AI-WorkDeck/aiworkdeck", "name": "aiworkdeck", "owner": "AI-WorkDeck", "description": "Open-source AI workspace for legal & document work: native Word tracked changes, linked sources, Git history, local MCP server & plugin SDK. 开源法律 AI 文档工作台", "html_url": "https://github.com/AI-WorkDeck/aiworkdeck", "homepage": "https://workdeck.ai", "stars": 207, "forks": 40, "language": "JavaScript", "topics": ["ai-agents", "ai-workspace", "desktop-app", "document-ai", "document-management", "electron", "law", "legal", "legal-ai", "legaltech", "libreoffice", "llm", "mcp", "mcp-server", "ocr", "plugin-system", "rag", "self-hosted", "spring-boot", "vue"], "license": "AGPL-3.0", "archived": 0, "owner_avatar": "https://avatars.githubusercontent.com/u/340410259?v=4", "source": "auto", "first_seen": "2026-12-28T02:48:01Z", "last_synced": "2026-12-29T09:30:57Z", "last_pushed": "2026-12-29T09:29:11Z", "created_at": "2026-01-21T11:27:27Z", "updated_at": "2026-12-27T07:55:47Z", "apk_url": null, "apk_name": null, "apk_size": null, "apk_version": null, "apk_checked_at": "2026-12-28T15:01:50Z", "release_tag": "v0.98.1", "release_name": "v0.98.1", "release_body": "## ⚠️ 已知问题：这几种情况可能丢失内容 / Known issues: content can be lost in these cases\n\n**中文**\n\n1. **在「账户中的项目」里用「取回文件」取回过的文件，如果改过内容、又删进了回收站，再次取回同一份时，回收站里改过的那份可能被原来的内容盖掉。**\n   现在怎么避开：再次取回前先看回收站，有改过的那份就先还原，再给它换个名字，然后取回。这是 0.98.1 准备期间新发现的问题，将在 0.99.0 修复。\n2. **手机或其他设备传来的照片和文件，收到后如果改过内容、又删进了回收站，软件再次接收同一份时，回收站里改过的那份可能被原来的内容盖掉。接收位置上如果有项目里还没显示出来的同名文件，也可能被盖掉。**\n   现在怎么避开：收到的文件改过以后，删除前先把改过的内容另存一份到别的文件夹；不要自己往接收文件的文件夹里放同名文件。将在 0.99.0 修复。\n3. **Excel 单元格里正在输入、还没按回车的内容，自动保存时不会存进文件，界面也不会提示。在 Excel 单元格里打完字、还没按回车就关闭标签，这些字会丢失，同样没有提示。**\n   现在怎么避开：输入完先按回车，再保存、关闭文件。旧版也有这个问题，会在之后的版本修复。\n\n**English**\n\n1. **If you change a file you brought in with \"Retrieve file\" in \"Projects in your account\" and then move it to the Recycle Bin, retrieving the same file again can overwrite your changed copy with the original content.**\n   For now: check the Recycle Bin before retrieving again. If your changed copy is there, restore it, rename it, and then retrieve. We found this problem while preparing 0.98.1. A fix is planned for 0.99.0.\n2. **Photos and files sent from your phone or another device: if you change one after it arrives and then move it to the Recycle Bin, your changed copy can be overwritten with the original content when the app receives the same item again. A file with the same name that is already in the receiving folder but does not show in the project yet can also be overwritten.**\n   For now: before deleting a received file you have changed, save a copy of it in another folder. Do not put files with the same name into the receiving folder yourself. A fix is planned for 0.99.0.\n3. **Text in an Excel cell you are still typing in (before you press Enter) is not included when the app saves automatically, and no warning is shown. In a spreadsheet, if you close the tab while still typing in a cell (before you press Enter), that text is lost, also with no warning.**\n   For now: when you finish typing, press Enter first, then save and close the file. Earlier versions have the same problem. It will be fixed in a later version.\n\n0.98.0 列出的其他几种丢内容的情况，这一版都修好了，见下面的「修复」；第 1、2 条是新发现的。/ The other cases of lost content listed for 0.98.0 are fixed in this version; see \"Fixes\" below. Items 1 and 2 above are newly found.\n\n---\n\n## AI WorkDeck — 律师的 AI 原生工作台 / The lawyer's AI-native workstation\n\n**中文** · 桌面版「双击即用」：安装包已捆绑后端与精简 JRE，无需预装 PostgreSQL / Java。打开后即可编辑文档；登录 AI WorkDeck 账户后即可使用 AI。\n\n**English** · Desktop, double-click to run: the installer bundles the backend and a trimmed JRE — no PostgreSQL or Java setup. You can edit documents right away; sign in to an AI WorkDeck account to use AI.\n\n### 下载 / Downloads\n- **macOS · Apple Silicon (M 系列)** — `AI WorkDeck-<ver>-arm64.dmg`（已签名公证 / signed & notarized）\n- **Windows · x64** — `AI WorkDeck Setup <ver>.exe`（已代码签名；SmartScreen 信誉随下载量累积，首批用户仍可能见到提示，点「更多信息 → 仍要运行」即可 / code-signed; SmartScreen reputation builds up with downloads, so early users may still see a prompt — choose \"More info → Run anyway\"）\n\n> 已经装了 0.98.0 的，软件会自动下载这次更新，点「立即重启生效」即可。/ If you have 0.98.0, the app downloads this update by itself; choose \"Restart Now to Apply\".\n\n> 在 Windows 上从 0.97 或更早的版本更新：点「立即重启生效」后，软件会先退出，几分钟内没有窗口，装好后会自动打开（我们测试时约 4 分钟）。这段时间请不要关机，也不用手动打开。/ Updating from 0.97 or earlier on Windows: after you choose \"Restart Now to Apply\", the app closes and shows no window for a few minutes, then opens by itself (about 4 minutes in our test). Please do not shut down the computer or open the app yourself during this time.\n\n> 不提供 Intel Mac 安装包（依赖生态已停发 x86_64 预编译组件，2026-07-03 起）。/ No Intel Mac build (upstream dependencies no longer ship x86_64 binaries; since 2026-07-03).\n\n官网 / Website: https://www.aiworkdeck.com\n\n---\n\n## 0.98.1 更新说明（中文）\n\n这一版只修问题，没有新功能。\n\n**修复**\n- 在 PPT 文本框里用输入法打字后马上关闭标签，刚打的字现在也会存进文件。Excel 单元格里还没按回车的内容，这一版还没修好，会在之后的版本修复（见上面的已知问题第 3 条）。\n- 保存和关闭之前，会先把刚打的字交给文件；PPT 文本框里正在编辑的内容，会先结束编辑再保存。没有确认存上时，不再显示「已保存」，而是显示「刚改的内容还没有保存」，标签也不会关掉。\n- 只改文件名的大小写，不会再丢文件。导入一个和已有文件只差大小写的文件时，会自动加编号。\n- 文件存放在软件里的项目中，把文件夹改名后又使用原来的名字，两个文件夹里的同名文件不会再互相覆盖。\n- 上传、移动、复制、解压、改名和拖动排序时，不会再占用电脑文", "release_date": "2026-12-27T16:26:11Z", "release_url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/tag/v0.98.1", "release_prerelease": 0, "release_assets": [{"name": "AI.WorkDeck.Setup.0.98.1.exe", "size": 622620064, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck.Setup.0.98.1.exe"}, {"name": "AI.WorkDeck-0.98.1-arm64.dmg", "size": 524232018, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/AI.WorkDeck-0.98.1-arm64.dmg"}, {"name": "patch-backend-app-0.98.1.tar.gz", "size": 11462270, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-backend-app-0.98.1.tar.gz"}, {"name": "patch-frontend-h5-0.98.1.tar.gz", "size": 8580048, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-frontend-h5-0.98.1.tar.gz"}, {"name": "patch-zetaoffice-wrapper-0.98.1.tar.gz", "size": 731408, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/patch-zetaoffice-wrapper-0.98.1.tar.gz"}, {"name": "manifest-cn.json", "size": 197125, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest-cn.json"}, {"name": "manifest-cn.json.sig", "size": 89, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest-cn.json.sig"}, {"name": "manifest.json", "size": 197125, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest.json"}, {"name": "manifest.json.sig", "size": 89, "url": "https://github.com/AI-WorkDeck/aiworkdeck/releases/download/v0.98.1/manifest.json.sig"}], "android_stores": [], "snapshots": [{"stars": 207, "forks": 40, "issues": 71, "at": "2026-12-28T02:47:59Z"}, {"stars": 207, "forks": 40, "issues": 78, "at": "2026-12-28T10:46:18Z"}, {"stars": 207, "forks": 40, "issues": 73, "at": "2026-12-28T15:02:09Z"}, {"stars": 207, "forks": 40, "issues": 72, "at": "2026-12-28T15:16:39Z"}, {"stars": 207, "forks": 40, "issues": 69, "at": "2026-12-28T16:03:14Z"}, {"stars": 207, "forks": 40, "issues": 69, "at": "2026-12-28T22:27:26Z"}, {"stars": 207, "forks": 40, "issues": 68, "at": "2026-12-28T23:06:55Z"}, {"stars": 207, "forks": 40, "issues": 58, "at": "2026-12-29T08:38:59Z"}, {"stars": 207, "forks": 40, "issues": 54, "at": "2026-12-29T09:30:41Z"}], "langs": []};</script>
+
+</main>
+<footer>
+  <div class="footer-left">
+    <strong>GitHub App Hub</strong>
+    <span class="ver-pill" id="app-version">v1.4.1</span>
+    <span aria-hidden="true">·</span>
+    <span>Loja open source para Android, Microsoft, Linux e macOS</span>
+  </div>
+  <div class="footer-right">
+    <button type="button" class="footer-link footer-support" id="btn-support" command="show-modal" commandfor="support-dialog">❤️ Apoiar</button>
+    <button type="button" class="footer-link" id="btn-about" command="show-modal" commandfor="about-dialog">ℹ️ Sobre</button>
+    <a class="footer-link" href="../../../privacidade/index.html">Privacidade</a>
+    <a class="footer-link" href="../../../termos/index.html">Termos</a>
+    <a class="footer-link" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">GitHub ↗</a>
+    <span id="gen-at"></span>
+  </div>
+</footer>
+<dialog id="about-dialog" class="about-dialog" closedby="any" aria-labelledby="about-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">◈</span>
+      <h1 id="about-dialog-title">Sobre o GitHub App Hub</h1>
+      <span class="ver-pill">v1.4.1</span>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="about-dialog" aria-label="Fechar janela Sobre" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é uma loja open source que descobre, organiza e monitora automaticamente aplicativos publicados no GitHub, com download direto de instaladores oficiais para <strong>Android (APK)</strong>, <strong>Microsoft</strong>, <strong>Linux</strong> e <strong>macOS</strong>, além de apps <strong>Web (PWA)</strong>, ferramentas de terminal e compilado de <strong>IA (LLMs e Modelos)</strong>.</p>
+    <dl class="about-facts">
+      <div class="about-fact">
+        <dt>Versão da aplicação</dt>
+        <dd>v1.4.1 (build 6)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Plataformas</dt>
+        <dd>Android · Microsoft · Linux · macOS · Web</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Atualização do catálogo</dt>
+        <dd>Automática a cada 30 min (GitHub Actions)</dd>
+      </div>
+      <div class="about-fact">
+        <dt>Última sincronização</dt>
+        <dd id="about-gen-at">Carregando…</dd>
+      </div>
+      <div class="about-fact" style="grid-column:1/-1">
+        <dt>Acervo atual</dt>
+        <dd id="about-catalog-stats">Catálogo em constante crescimento direto do GitHub</dd>
+      </div>
+    </dl>
+    <ul class="about-features">
+      <li><strong>Downloads diretos:</strong> instaladores oficiais vindos diretamente das releases de cada repositório.</li>
+      <li><strong>Instalador temporário no Android:</strong> os arquivos <code>.apk</code> são excluídos automaticamente após instalar ou atualizar para não ocupar espaço no celular.</li>
+      <li><strong>Destaque inteligente:</strong> reconhece seu sistema operacional e destaca o instalador compatível.</li>
+      <li><strong>Biblioteca &amp; Notificações:</strong> salve seus apps favoritos, sincronize na nuvem com Google, GitHub ou E-mail e receba alertas de novos releases no Android.</li>
+    </ul>
+  </div>
+  <div class="about-foot">
+    <a class="btn tiny tonal apk-topbar-btn" href="../../../downloads/app-hub.apk" download>⬇ App Android (v1.4.1)</a>
+    <a class="btn tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">Código-fonte no GitHub ↗</a>
+    <button type="button" class="btn tiny primary" command="close" commandfor="about-dialog">Fechar</button>
+  </div>
+</dialog>
+<dialog id="auth-dialog" class="about-dialog auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+  <div class="auth-modal-top">
+    <button type="button" class="auth-close-btn" command="close" commandfor="auth-dialog" aria-label="Fechar janela de login">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="auth-brand-badge" aria-hidden="true">◈</div>
+    <h1 id="auth-dialog-title" class="auth-title">Entrar no App Hub</h1>
+    <p class="auth-subtitle">Sincronize sua Biblioteca entre PC, navegador e Android</p>
+  </div>
+  <div class="auth-body">
+    <div id="auth-msg" class="auth-msg" role="alert" hidden></div>
+    <div id="auth-signed-out">
+      <div class="auth-providers">
+        <button type="button" class="auth-provider-btn auth-google" id="btn-auth-google">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.54 5.54 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.54-5.17 3.54-8.87Z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.09A12 12 0 0 0 12 24Z"/>
+            <path fill="#FBBC05" d="M5.28 14.29a7.21 7.21 0 0 1 0-4.58V6.62H1.29a12 12 0 0 0 0 10.76l3.99-3.09Z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+          </svg>
+          <span>Continuar com Google</span>
+        </button>
+        <button type="button" class="auth-provider-btn auth-github" id="btn-auth-github">
+          <svg class="auth-brand-svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.91c.58.11.79-.25.79-.55v-2.14c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+          <span>Continuar com GitHub</span>
+        </button>
+      </div>
+      <div class="auth-divider"><span>ou use seu e-mail</span></div>
+      <div class="auth-mode-tabs" role="tablist" aria-label="Modo de acesso por e-mail">
+        <button type="button" class="auth-mode-tab active" data-auth-mode="signin">Entrar</button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">Criar conta</button>
+      </div>
+      <form id="auth-email-form" class="auth-form" novalidate>
+        <label class="auth-field" id="auth-name-row" hidden>
+          <span>Nome</span>
+          <input type="text" id="auth-name" autocomplete="name" maxlength="120" placeholder="Como prefere ser chamado">
+        </label>
+        <label class="auth-field">
+          <span>E-mail</span>
+          <input type="email" id="auth-email" autocomplete="email" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="auth-field">
+          <span class="auth-field-row">
+            <span>Senha</span>
+            <button type="button" class="auth-forgot-btn" id="btn-auth-reset">Esqueci minha senha</button>
+          </span>
+          <span class="auth-pass-wrap">
+            <input type="password" id="auth-password" autocomplete="current-password" required minlength="6" placeholder="••••••••">
+            <button type="button" class="auth-pass-toggle" id="btn-auth-toggle-pass" aria-label="Mostrar ou ocultar senha" title="Mostrar senha">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="auth-email-submit">Entrar com E-mail</button>
+      </form>
+      <p class="auth-footnote">O login é opcional — seus apps continuam disponíveis mesmo sem conta.</p>
+    </div>
+    <div id="auth-signed-in" hidden>
+      <div class="auth-profile-card">
+        <div class="auth-profile-avatar" id="auth-profile-avatar" aria-hidden="true">U</div>
+        <div class="auth-profile-info">
+          <strong id="auth-profile-name">Usuário</strong>
+          <div class="muted" id="auth-profile-email"></div>
+          <span class="ver-pill" id="auth-profile-provider">Conectado na nuvem</span>
+        </div>
+      </div>
+      <p class="muted auth-sync-note">☁️ Sua Biblioteca (apps salvos com ★) é sincronizada automaticamente na nuvem em tempo real.</p>
+      <div class="auth-signed-actions">
+        <button type="button" class="btn tiny" id="btn-auth-signout">Sair da conta</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="support-dialog" class="about-dialog" closedby="any" aria-labelledby="support-dialog-title">
+  <div class="about-head">
+    <div class="about-head-title">
+      <span class="logo" aria-hidden="true">❤️</span>
+      <h1 id="support-dialog-title">Apoiar o GitHub App Hub</h1>
+    </div>
+    <button type="button" class="icon-btn notif-close" command="close" commandfor="support-dialog" aria-label="Fechar janela Apoiar" autofocus>✕</button>
+  </div>
+  <div class="about-body">
+    <p>O <strong>GitHub App Hub</strong> é 100% gratuito e open source. Seu apoio ajuda a manter o catálogo atualizado automaticamente a cada 30 minutos, novos recursos no app Android e o domínio próprio no ar.</p>
+    <div class="support-card"><div class="support-card-head"><strong>💚 Pix (Brasil · instantâneo)</strong><span class="muted">Leonardo Gomes</span></div><div class="support-pix-row"><code id="support-pix-key" class="support-pix-code">leonardogomessantoslaina@gmail.com</code><span class="copy"><button type="button" class="btn tiny primary copy-button" command="--copy" commandfor="support-pix-key">Copiar chave</button><span class="copy-tip" role="status"></span></span></div></div>
+    <div class="support-actions"><a class="btn primary tiny" href="https://github.com/sponsors/leonardogomessantoslaina" target="_blank" rel="noopener">💖 GitHub Sponsors ↗</a><a class="btn tonal tiny" href="https://github.com/leonardogomessantoslaina/gh-app-hub" target="_blank" rel="noopener">⭐ Dar estrela no GitHub ↗</a><a class="btn tiny" href="mailto:leonardogomessantoslaina@gmail.com?subject=Parceria%20ou%20Destaque%20no%20GitHub%20App%20Hub">📢 Anunciar / Destacar app</a></div>
+  </div>
+  <div class="about-foot">
+    <span class="muted" style="font-size:.82rem;margin-right:auto">Obrigado por apoiar software livre!</span>
+    <button type="button" class="btn tiny primary" command="close" commandfor="support-dialog">Fechar</button>
+  </div>
+</dialog>
+<nav class="bottom-nav" aria-label="Menu inferior">
+  <a class="bnav-item" href="../../../index.html"><span class="bnav-ico" aria-hidden="true">🧭</span><span class="bnav-lbl">Explorar</span></a><a class="bnav-item" href="../../../index.html?tab=charts"><span class="bnav-ico" aria-hidden="true">🏆</span><span class="bnav-lbl">Top Charts</span></a><a class="bnav-item" href="../../../ia/index.html"><span class="bnav-ico" aria-hidden="true">✨</span><span class="bnav-lbl">IA</span></a><a class="bnav-item" href="../../../index.html?tab=library"><span class="bnav-ico" aria-hidden="true">📚</span><span class="bnav-lbl">Biblioteca</span><span class="bnav-badge" id="bnav-fav-badge" hidden></span></a>
+</nav>
+<script>window.__ROOT__ = "../../../";window.LANG_COLORS = {"Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584", "C++": "#f34b7d", "C": "#555555", "C#": "#178600", "Ruby": "#701516", "PHP": "#4F5D95", "Swift": "#F05138", "Kotlin": "#A97BFF", "Dart": "#00B4AB", "Shell": "#89e051", "HTML": "#e34c26", "CSS": "#563d7c", "Vue": "#41b883", "Jupyter Notebook": "#DA5B0B", "Objective-C": "#438eff", "Scala": "#c22d40", "Elixir": "#6e4a7e", "Haskell": "#5e5086", "Lua": "#000080", "R": "#198CE7", "Perl": "#0298c3", "Zig": "#ec915c", "Nix": "#7e7eff", "Dockerfile": "#384d54", "PowerShell": "#012456", "Clojure": "#db5855", "OCaml": "#3be133", "Julia": "#a270ba", "Solidity": "#AA6746", "Assembly": "#6E4C13", "TeX": "#3D6117", "Vim Script": "#199f4b", "Makefile": "#427819", "CMake": "#DA3434"};</script>
+<script>
+(function(){var n=0,healing=false;
+function cssOk(){for(var i=0;i<document.styleSheets.length;i++){var sh=document.styleSheets[i];
+  try{if(sh.href&&sh.href.indexOf("style.css")>-1&&sh.cssRules&&sh.cssRules.length>0)return true;}catch(e){return true;}}
+  return false;}
+function attach(){var l=document.createElement("link");l.rel="stylesheet";l.id="css-heal-"+n;
+  l.href="https://leonardogomessantoslaina.github.io/gh-app-hub/style.css?h="+(++n);
+  l.onerror=function(){setTimeout(function(){if(healing)tryHeal();},400);};document.head.appendChild(l);}
+function tryHeal(){if(n>=5){healing=false;return;}attach();setTimeout(function(){if(cssOk()){healing=false;}else if(healing){tryHeal();}},700);}
+function run(){if(cssOk())return;if(healing)return;healing=true;tryHeal();}
+if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",function(){setTimeout(run,0);});})();
+</script>
+<script src="../../../static_site.js"></script>
+<script type="module" src="../../../auth.js"></script>
+
+</body>
+</html>
